@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adlun M. & C. GmbH – Schuhmacher & Schlüsselservice Luzern</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #F5EFE3;
+      --warm: #E8DDC9;
+      --leather: #8B5E3C;
+      --leather-dark: #5C3A22;
+      --dark: #2D1F15;
+      --olive: #6B6147;
+      --white: #FAF7F0;
+      --grey: #7A6E5F;
+      --border: rgba(45,31,21,0.1);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Work Sans', sans-serif; background: var(--cream); color: var(--dark); overflow-x: hidden; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 4rem;
+      background: rgba(245,239,227,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Lora', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--dark);
+    }
+    .nav-logo span { color: var(--leather); font-style: italic; font-weight: 400; }
+
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--grey);
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--leather); }
+    .nav-cta {
+      background: var(--leather);
+      color: var(--white) !important;
+      padding: 0.5rem 1.4rem;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--leather-dark) !important; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      padding-top: 70px;
+    }
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 5rem 4rem 5rem 6rem;
+      position: relative;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--leather);
+      margin-bottom: 2rem;
+    }
+    .hero-tag::before {
+      content: '';
+      width: 30px; height: 1px;
+      background: var(--leather);
+    }
+
+    .hero-title {
+      font-family: 'Lora', serif;
+      font-size: clamp(2.8rem, 5vw, 4.5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.01em;
+    }
+    .hero-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--leather);
+    }
+
+    .hero-sub {
+      font-size: 1rem;
+      color: var(--grey);
+      line-height: 1.8;
+      max-width: 460px;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+    }
+
+    .hero-since {
+      font-family: 'Lora', serif;
+      font-style: italic;
+      font-size: 0.9rem;
+      color: var(--leather-dark);
+      margin-bottom: 2rem;
+      padding-left: 1rem;
+      border-left: 2px solid var(--leather);
+    }
+
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-leather {
+      background: var(--leather);
+      color: var(--white);
+      padding: 0.95rem 2rem;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.88rem;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-leather:hover { background: var(--leather-dark); transform: translateY(-2px); }
+
+    .btn-outline {
+      border: 1.5px solid var(--dark);
+      color: var(--dark);
+      padding: 0.95rem 2rem;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.88rem;
+      transition: all 0.2s;
+    }
+    .btn-outline:hover { background: var(--dark); color: var(--cream); }
+
+    .hero-right {
+      background: linear-gradient(135deg, #6B4423 0%, #8B5E3C 50%, #A67043 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-right::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 30% 50%, rgba(245,239,227,0.15) 0%, transparent 60%),
+        radial-gradient(ellipse at 70% 80%, rgba(0,0,0,0.2) 0%, transparent 60%);
+    }
+    .hero-visual {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      color: var(--cream);
+      padding: 3rem;
+    }
+    .hero-visual-mono {
+      font-family: 'Lora', serif;
+      font-style: italic;
+      font-size: 12rem;
+      font-weight: 400;
+      line-height: 1;
+      opacity: 0.15;
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .hero-visual-content {
+      position: relative;
+      z-index: 3;
+      border: 1px solid rgba(245,239,227,0.3);
+      padding: 3rem;
+      background: rgba(45,31,21,0.4);
+      backdrop-filter: blur(10px);
+    }
+    .hero-visual-name {
+      font-family: 'Lora', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 0.5rem;
+    }
+    .hero-visual-sub {
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      opacity: 0.8;
+    }
+    .hero-visual-divider {
+      width: 60px;
+      height: 1px;
+      background: var(--cream);
+      margin: 1.5rem auto;
+      opacity: 0.5;
+    }
+    .hero-visual-craft {
+      font-family: 'Lora', serif;
+      font-style: italic;
+      font-size: 1rem;
+      opacity: 0.9;
+    }
+
+    /* LEISTUNGEN */
+    .leistungen {
+      padding: 8rem 5rem;
+      background: var(--white);
+    }
+    .section-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--leather);
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .section-title {
+      font-family: 'Lora', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 3.5rem;
+    }
+    .section-title em { font-style: italic; color: var(--leather); font-weight: 400; }
+
+    .leistungen-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      border-top: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+    }
+    .leistung {
+      padding: 2.5rem;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.3s;
+    }
+    .leistung:hover { background: var(--cream); }
+
+    .leistung-icon {
+      font-size: 1.8rem;
+      margin-bottom: 1.2rem;
+    }
+    .leistung-title {
+      font-family: 'Lora', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+    .leistung-desc {
+      font-size: 0.88rem;
+      color: var(--grey);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    /* ÜBER UNS */
+    .about {
+      background: var(--cream);
+      padding: 8rem 5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .about::before {
+      content: '"Handwerk braucht Zeit, Geduld und Liebe zum Detail."';
+      position: absolute;
+      font-family: 'Lora', serif;
+      font-style: italic;
+      font-size: 4rem;
+      color: rgba(139,94,60,0.04);
+      bottom: -2rem;
+      left: 5%;
+      max-width: 90%;
+      line-height: 1.2;
+      pointer-events: none;
+    }
+
+    .about-content { position: relative; z-index: 2; }
+    .about-text {
+      font-size: 0.98rem;
+      color: var(--grey);
+      line-height: 1.9;
+      font-weight: 300;
+      margin-bottom: 1.5rem;
+    }
+    .about-quote {
+      font-family: 'Lora', serif;
+      font-style: italic;
+      font-size: 1.4rem;
+      color: var(--leather-dark);
+      line-height: 1.5;
+      margin: 2rem 0;
+      padding: 1.5rem 0;
+      border-top: 2px solid var(--leather);
+      border-bottom: 1px solid var(--border);
+    }
+    .about-sig {
+      font-family: 'Lora', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
+    .about-role {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-top: 0.3rem;
+    }
+
+    .about-visual {
+      background: var(--white);
+      border-radius: 4px;
+      padding: 3rem;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 20px 60px rgba(45,31,21,0.08);
+    }
+    .about-visual-title {
+      font-family: 'Lora', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      color: var(--dark);
+    }
+    .values-list {
+      list-style: none;
+    }
+    .values-list li {
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .values-list li:last-child { border-bottom: none; }
+    .values-list li::before {
+      content: '✦';
+      color: var(--leather);
+      font-size: 0.7rem;
+      flex-shrink: 0;
+    }
+
+    /* KONTAKT */
+    .kontakt {
+      padding: 8rem 5rem;
+      background: var(--white);
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 6rem;
+    }
+    .kontakt-info .section-title { margin-bottom: 1.5rem; }
+    .kontakt-desc {
+      font-size: 0.95rem;
+      color: var(--grey);
+      line-height: 1.8;
+      font-weight: 300;
+      margin-bottom: 2.5rem;
+    }
+    .kontakt-items { display: flex; flex-direction: column; gap: 1rem; }
+    .kontakt-item {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      font-size: 0.92rem;
+      padding: 1rem 1.2rem;
+      background: var(--cream);
+      border-left: 3px solid var(--leather);
+    }
+    .kontakt-item-icon {
+      width: 36px; height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+      color: var(--leather);
+    }
+
+    .form {
+      background: var(--cream);
+      padding: 3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    .form-title {
+      font-family: 'Lora', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-group label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--grey);
+    }
+    .form-group input, .form-group textarea, .form-group select {
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--border);
+      background: var(--white);
+      font-family: 'Work Sans', sans-serif;
+      font-size: 0.9rem;
+      color: var(--dark);
+      transition: border-color 0.2s;
+      outline: none;
+    }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--leather); }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+
+    .form-submit {
+      background: var(--leather);
+      color: var(--white);
+      border: none;
+      padding: 1rem;
+      font-family: 'Work Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .form-submit:hover { background: var(--leather-dark); transform: translateY(-2px); }
+
+    footer {
+      background: var(--dark);
+      color: rgba(245,239,227,0.5);
+      padding: 2.5rem 5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+    }
+    .footer-logo {
+      font-family: 'Lora', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--cream);
+    }
+    .footer-logo span { color: var(--leather); font-style: italic; font-weight: 400; }
+
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-left { padding: 5rem 1.5rem 3rem; }
+      .hero-right { height: 360px; }
+      .hero-visual-mono { font-size: 8rem; }
+      .leistungen { padding: 5rem 1.5rem; }
+      .leistungen-grid { grid-template-columns: 1fr; }
+      .leistung { border-right: none !important; }
+      .about { grid-template-columns: 1fr; padding: 5rem 1.5rem; gap: 3rem; }
+      .about-visual { padding: 2rem; }
+      .kontakt { grid-template-columns: 1fr; padding: 5rem 1.5rem; gap: 3rem; }
+      .form { padding: 2rem 1.5rem; }
+      .form-row { grid-template-columns: 1fr; }
+      footer { padding: 2rem 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">ADLUN <span>M. & C.</span></div>
+    <ul class="nav-links">
+      <li><a href="#leistungen">Leistungen</a></li>
+      <li><a href="#ueber-uns">Über uns</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+      <li><a href="#kontakt" class="nav-cta">Auftrag anfragen</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-tag">Schuhmacher & Schlüsselservice · Luzern</div>
+      <h1 class="hero-title">
+        Echtes<br/>
+        <em>Handwerk</em><br/>
+        aus Luzern.
+      </h1>
+      <div class="hero-since">Im Süesswinkel · seit Jahren Ihr verlässlicher Partner</div>
+      <p class="hero-sub">
+        Schuhreparaturen, Schlüsselservice, Gravuren –
+        traditionelles Handwerk mit modernster Technik und persönlicher Betreuung.
+      </p>
+      <div class="hero-btns">
+        <a href="#kontakt" class="btn-leather">Auftrag anfragen</a>
+        <a href="#leistungen" class="btn-outline">Leistungen ansehen</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-visual">
+        <div class="hero-visual-mono">A</div>
+        <div class="hero-visual-content">
+          <div class="hero-visual-name">Adlun</div>
+          <div class="hero-visual-sub">M. & C. GmbH</div>
+          <div class="hero-visual-divider"></div>
+          <div class="hero-visual-craft">Meister · Pronto · Luzern</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEISTUNGEN -->
+  <section class="leistungen" id="leistungen">
+    <span class="section-tag">Was wir können</span>
+    <h2 class="section-title">Unser <em>Handwerk</em></h2>
+    <div class="leistungen-grid">
+      <div class="leistung">
+        <div class="leistung-icon">👞</div>
+        <div class="leistung-title">Schuhreparaturen</div>
+        <p class="leistung-desc">Absätze, Sohlen, Nähte – wir reparieren Ihre Schuhe fachmännisch und mit hochwertigen Materialien. Damit Ihre Lieblingsschuhe noch lange halten.</p>
+      </div>
+      <div class="leistung">
+        <div class="leistung-icon">🔑</div>
+        <div class="leistung-title">Schlüsselservice</div>
+        <p class="leistung-desc">Schlüssel kopieren, Schlüssel anfertigen, Sicherheitsschlüssel – schnell, präzise und zuverlässig. Auch für spezielle Schliesssysteme.</p>
+      </div>
+      <div class="leistung">
+        <div class="leistung-icon">✍️</div>
+        <div class="leistung-title">Gravuren</div>
+        <p class="leistung-desc">Personalisieren Sie Ihre Geschenke, Schilder oder Schlüssel mit einer hochwertigen Gravur. Saubere Arbeit für jeden Anlass.</p>
+      </div>
+      <div class="leistung">
+        <div class="leistung-icon">🧴</div>
+        <div class="leistung-title">Schuhpflege</div>
+        <p class="leistung-desc">Professionelle Lederpflege und Auffrischung. Lassen Sie Ihre Schuhe wieder strahlen – wie neu, aber besser eingelaufen.</p>
+      </div>
+      <div class="leistung">
+        <div class="leistung-icon">🛍️</div>
+        <div class="leistung-title">Taschen & Lederwaren</div>
+        <p class="leistung-desc">Auch Taschen, Gürtel und andere Lederwaren reparieren wir mit Sorgfalt. Reissverschlüsse, Nähte, Tragegriffe – kein Problem.</p>
+      </div>
+      <div class="leistung">
+        <div class="leistung-icon">📦</div>
+        <div class="leistung-title">Express-Service</div>
+        <p class="leistung-desc">Sie brauchen es eilig? Viele Reparaturen erledigen wir noch am gleichen Tag. Einfach vorbeikommen und nachfragen.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÜBER UNS -->
+  <section class="about" id="ueber-uns">
+    <div class="about-content">
+      <span class="section-tag">Wer wir sind</span>
+      <h2 class="section-title">Tradition trifft<br/><em>Präzision</em></h2>
+      <p class="about-text">
+        Adlun M. & C. GmbH steht für traditionelles Handwerk im Herzen von Luzern.
+        Bei uns kombinieren wir jahrelange Erfahrung mit modernsten Techniken.
+      </p>
+      <p class="about-text">
+        Egal ob ein abgelaufener Absatz, ein neuer Schlüssel oder eine persönliche Gravur –
+        bei uns bekommen Sie ehrliche Arbeit zu fairen Preisen.
+      </p>
+      <div class="about-quote">
+        "Gutes Handwerk braucht Zeit, Geduld und Liebe zum Detail."
+      </div>
+      <div class="about-sig">Michael Adlun</div>
+      <div class="about-role">Inhaber · Adlun M. & C. GmbH</div>
+    </div>
+    <div class="about-visual">
+      <div class="about-visual-title">Was uns auszeichnet</div>
+      <ul class="values-list">
+        <li>Traditionelles Handwerk mit Erfahrung</li>
+        <li>Faire und transparente Preise</li>
+        <li>Express-Service für eilige Aufträge</li>
+        <li>Hochwertige Materialien</li>
+        <li>Persönliche Beratung vor Ort</li>
+        <li>Mitten in der Luzerner Altstadt</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- KONTAKT -->
+  <section class="kontakt" id="kontakt">
+    <div class="kontakt-info">
+      <span class="section-tag">Kontakt</span>
+      <h2 class="section-title">Besuchen Sie<br/>uns <em>vor Ort</em></h2>
+      <p class="kontakt-desc">
+        Kommen Sie einfach vorbei oder kontaktieren Sie uns vorab –
+        wir freuen uns auf Ihren Auftrag.
+      </p>
+      <div class="kontakt-items">
+        <div class="kontakt-item">
+          <div class="kontakt-item-icon">📍</div>
+          <span>Süesswinkel 5, 6004 Luzern</span>
+        </div>
+        <div class="kontakt-item">
+          <div class="kontakt-item-icon">📞</div>
+          <span>041 410 81 12</span>
+        </div>
+        <div class="kontakt-item">
+          <div class="kontakt-item-icon">✉️</div>
+          <span>michael.adlun&#64;icloud.com</span>
+        </div>
+      </div>
+    </div>
+    <div class="form">
+      <div class="form-title">Auftrag anfragen</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Vorname</label>
+          <input type="text" placeholder="Max" />
+        </div>
+        <div class="form-group">
+          <label>Nachname</label>
+          <input type="text" placeholder="Muster" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>E-Mail</label>
+        <input type="email" placeholder="max@muster.ch" />
+      </div>
+      <div class="form-group">
+        <label>Telefon</label>
+        <input type="tel" placeholder="041 123 45 67" />
+      </div>
+      <div class="form-group">
+        <label>Auftrag</label>
+        <select>
+          <option value="">Bitte wählen...</option>
+          <option>Schuhreparatur</option>
+          <option>Schlüsselservice</option>
+          <option>Gravur</option>
+          <option>Schuhpflege</option>
+          <option>Taschen / Lederwaren</option>
+          <option>Anderes</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Beschreibung</label>
+        <textarea placeholder="Beschreiben Sie kurz Ihren Auftrag..."></textarea>
+      </div>
+      <button class="form-submit" onclick="alert('Vielen Dank! Wir melden uns so schnell wie möglich bei Ihnen.')">Auftrag senden</button>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-logo">ADLUN <span>M. & C.</span></div>
+    <div>© 2025 Adlun M. & C. GmbH · Süesswinkel 5 · 6004 Luzern</div>
+    <div>041 410 81 12</div>
+  </footer>
+
+</body>
+</html>
